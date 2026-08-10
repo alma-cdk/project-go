@@ -72,6 +72,14 @@ func (s *jsiiProxy_SmartStack) validateToYamlStringParameters(obj interface{}) e
 	return nil
 }
 
+func validateSmartStack_ConsumeListReferenceParameters(value *[]*string) error {
+	return nil
+}
+
+func validateSmartStack_ConsumeReferenceParameters(value *string) error {
+	return nil
+}
+
 func validateSmartStack_IsConstructParameters(x interface{}) error {
 	return nil
 }

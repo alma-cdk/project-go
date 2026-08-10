@@ -1,10 +1,10 @@
 package almacdkproject
 
 import (
-	_init_ "github.com/alma-cdk/project-go/almacdkproject/v2/jsii"
+	_init_ "github.com/alma-cdk/project-go/almacdkproject/v3/jsii"
 	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
 
-	"github.com/alma-cdk/project-go/almacdkproject/v2/internal"
+	"github.com/alma-cdk/project-go/almacdkproject/v3/internal"
 	"github.com/aws/aws-cdk-go/awscdk/v2"
 	"github.com/aws/aws-cdk-go/awscdk/v2/cxapi"
 	"github.com/aws/constructs-go/constructs/v10"
@@ -76,13 +76,22 @@ type Project interface {
 	StageName() *string
 	// Acknowledge warnings for all stacks in the project.
 	AcknowledgeWarnings(acknowledgements *[]*Acknowledgeable)
-	// Synthesize this stage into a cloud assembly.
+	// Synthesize this App into a cloud assembly.
 	//
 	// Once an assembly has been synthesized, it cannot be modified. Subsequent
 	// calls will return the same assembly.
 	Synth(options *awscdk.StageSynthesisOptions) cxapi.CloudAssembly
 	// Returns a string representation of this construct.
 	ToString() *string
+	// Applies one or more mixins to this construct.
+	//
+	// Mixins are applied in order. The list of constructs is captured at the
+	// start of the call, so constructs added by a mixin will not be visited.
+	// Use multiple `with()` calls if subsequent mixins should apply to added
+	// constructs.
+	//
+	// Returns: This construct for chaining.
+	With(mixins ...constructs.IMixin) constructs.IConstruct
 }
 
 // The jsii proxy struct for Project
@@ -323,10 +332,7 @@ func Project_IsStage(x interface{}) *bool {
 	return returns
 }
 
-// Return the stage this construct is contained with, if available.
-//
-// If called
-// on a nested stage, returns its parent.
+// Return the app that is the root of the construct tree, if available.
 func Project_Of(construct constructs.IConstruct) awscdk.Stage {
 	_init_.Initialize()
 
@@ -390,6 +396,24 @@ func (p *jsiiProxy_Project) ToString() *string {
 		p,
 		"toString",
 		nil, // no parameters
+		&returns,
+	)
+
+	return returns
+}
+
+func (p *jsiiProxy_Project) With(mixins ...constructs.IMixin) constructs.IConstruct {
+	args := []interface{}{}
+	for _, a := range mixins {
+		args = append(args, a)
+	}
+
+	var returns constructs.IConstruct
+
+	_jsii_.Invoke(
+		p,
+		"with",
+		args,
 		&returns,
 	)
 

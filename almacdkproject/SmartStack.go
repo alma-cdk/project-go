@@ -1,12 +1,13 @@
 package almacdkproject
 
 import (
-	_init_ "github.com/alma-cdk/project-go/almacdkproject/v2/jsii"
+	_init_ "github.com/alma-cdk/project-go/almacdkproject/v3/jsii"
 	_jsii_ "github.com/aws/jsii-runtime-go/runtime"
 
-	"github.com/alma-cdk/project-go/almacdkproject/v2/internal"
+	"github.com/alma-cdk/project-go/almacdkproject/v3/internal"
 	"github.com/aws/aws-cdk-go/awscdk/v2"
 	"github.com/aws/aws-cdk-go/awscdk/v2/cloudassemblyschema"
+	"github.com/aws/aws-cdk-go/awscdk/v2/interfaces"
 	"github.com/aws/constructs-go/constructs/v10"
 )
 
@@ -50,6 +51,8 @@ type SmartStack interface {
 	BundlingRequired() *bool
 	// Return the stacks this stack depends on.
 	Dependencies() *[]awscdk.Stack
+	// The environment this Stack deploys to.
+	Env() *interfaces.ResourceEnvironment
 	// The environment coordinates in which this stack is deployed.
 	//
 	// In the form
@@ -64,9 +67,9 @@ type SmartStack interface {
 	// `unknown-region` will be used respectively to indicate this stack is
 	// region/account-agnostic.
 	Environment() *string
-	// Indicates if this is a nested stack, in which case `parentStack` will include a reference to it's parent.
+	// Indicates if this is a nested stack, in which case `parentStack` will include a reference to its parent.
 	Nested() *bool
-	// If this is a nested stack, returns it's parent stack.
+	// If this is a nested stack, returns its parent stack.
 	NestedStackParent() awscdk.Stack
 	// If this is a nested stack, this represents its `AWS::CloudFormation::Stack` resource.
 	//
@@ -332,6 +335,13 @@ type SmartStack interface {
 	ToString() *string
 	// Convert an object, potentially containing tokens, to a YAML string.
 	ToYamlString(obj interface{}) *string
+	// Applies one or more mixins to this construct.
+	//
+	// Mixins are applied in order. The list of constructs is captured at the
+	// start of the call, so constructs added by a mixin will not be visited.
+	// Use multiple `with()` calls if subsequent mixins should apply to added
+	// constructs.
+	With(mixins ...constructs.IMixin) constructs.IConstruct
 }
 
 // The jsii proxy struct for SmartStack
@@ -384,6 +394,16 @@ func (j *jsiiProxy_SmartStack) Dependencies() *[]awscdk.Stack {
 	_jsii_.Get(
 		j,
 		"dependencies",
+		&returns,
+	)
+	return returns
+}
+
+func (j *jsiiProxy_SmartStack) Env() *interfaces.ResourceEnvironment {
+	var returns *interfaces.ResourceEnvironment
+	_jsii_.Get(
+		j,
+		"env",
 		&returns,
 	)
 	return returns
@@ -588,6 +608,69 @@ func (j *jsiiProxy_SmartStack)SetTerminationProtection(val *bool) {
 	)
 }
 
+// Override the reference strength for a specific cross-stack string list reference.
+//
+// This is the string list equivalent of `consumeReference`.
+//
+// Returns: A token that resolves to the same value but uses the overridden strength.
+func SmartStack_ConsumeListReference(value *[]*string, strength awscdk.ReferenceStrength) *[]*string {
+	_init_.Initialize()
+
+	if err := validateSmartStack_ConsumeListReferenceParameters(value); err != nil {
+		panic(err)
+	}
+	var returns *[]*string
+
+	_jsii_.StaticInvoke(
+		"@alma-cdk/project.SmartStack",
+		"consumeListReference",
+		[]interface{}{value, strength},
+		&returns,
+	)
+
+	return returns
+}
+
+// Override the reference strength for a specific cross-stack reference value.
+//
+// Use this to weaken (or strengthen) an individual reference without
+// affecting other references to the same resource. For example:
+//
+// ```ts
+// // producerStack defines an SNS topic
+// declare const topic: sns.Topic;
+//
+// // consumerStack subscribes to it with a weak reference,
+// // so the producer can be torn down without blocking on this consumer
+// const consumerStack = new Stack(app, 'Consumer', {
+//   env: { account: '123456789012', region: 'us-east-1' },
+// });
+// new sns.Subscription(consumerStack, 'Subscription', {
+//   topic: sns.Topic.fromTopicArn(consumerStack, 'Topic', Stack.consumeReference(topic.topicArn)),
+//   endpoint: 'https://example.com/webhook',
+//   protocol: sns.SubscriptionProtocol.HTTPS,
+// });
+// ```.
+//
+// Returns: A token that resolves to the same value but uses the overridden strength.
+func SmartStack_ConsumeReference(value *string, strength awscdk.ReferenceStrength) *string {
+	_init_.Initialize()
+
+	if err := validateSmartStack_ConsumeReferenceParameters(value); err != nil {
+		panic(err)
+	}
+	var returns *string
+
+	_jsii_.StaticInvoke(
+		"@alma-cdk/project.SmartStack",
+		"consumeReference",
+		[]interface{}{value, strength},
+		&returns,
+	)
+
+	return returns
+}
+
 // Checks if `x` is a construct.
 //
 // Use this method instead of `instanceof` to properly detect `Construct`
@@ -647,6 +730,8 @@ func SmartStack_IsStack(x interface{}) *bool {
 // Looks up the first stack scope in which `construct` is defined.
 //
 // Fails if there is no stack up the tree.
+//
+// Will return the closest containing `Stack` or `NestedStack`.
 func SmartStack_Of(construct constructs.IConstruct) awscdk.Stack {
 	_init_.Initialize()
 
@@ -909,6 +994,24 @@ func (s *jsiiProxy_SmartStack) ToYamlString(obj interface{}) *string {
 		s,
 		"toYamlString",
 		[]interface{}{obj},
+		&returns,
+	)
+
+	return returns
+}
+
+func (s *jsiiProxy_SmartStack) With(mixins ...constructs.IMixin) constructs.IConstruct {
+	args := []interface{}{}
+	for _, a := range mixins {
+		args = append(args, a)
+	}
+
+	var returns constructs.IConstruct
+
+	_jsii_.Invoke(
+		s,
+		"with",
+		args,
 		&returns,
 	)
 
